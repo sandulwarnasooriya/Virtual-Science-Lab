@@ -1,0 +1,8 @@
+# Local Blood toolchain checkout
+/blood/
+
+# Generated extraction artifacts; the deployable dataset is in shared-data/.
+/data-pipeline/extracted_raw/
+/data-pipeline/raw_pdfs/
+/data-pipeline/page_renders/
+/backups/

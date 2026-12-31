@@ -1,0 +1,5 @@
+node_modules
+dist
+e2e-vision-tests/screenshots
+playwright-report
+test-results
