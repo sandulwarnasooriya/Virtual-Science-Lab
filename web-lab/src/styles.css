@@ -1,0 +1,125 @@
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('./assets/fonts/NotoSans-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Sinhala';
+  src: url('./assets/fonts/NotoSansSinhala-sinhala.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a1420;
+  --panel: #0e1c2b;
+  --panel2: #122436;
+  --line: #1e3a52;
+  --teal: #27d3c0;
+  --amber: #ffb648;
+  --lime: #a3e635;
+  --violet: #a78bfa;
+  --good: #34d399;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background:
+    radial-gradient(1200px 700px at 75% -10%, rgba(39, 211, 192, 0.10), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(167, 139, 250, 0.08), transparent 55%),
+    var(--ink);
+  color: #e6f1f8;
+  font-family: 'Noto Sans', 'Noto Sans Sinhala', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(si), .si { font-family: 'Noto Sans Sinhala', 'Noto Sans', sans-serif; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #234763; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgba(18, 36, 54, 0.92), rgba(14, 28, 43, 0.94));
+    border: 1px solid rgba(39, 211, 192, 0.14);
+    backdrop-filter: blur(9px);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+  }
+  .card {
+    @apply glass rounded-2xl;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/60 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-teal text-[#062020] hover:bg-[#38e6d2] shadow-glow;
+  }
+  .btn-ghost {
+    @apply border border-line bg-panel2 text-slate-200 hover:border-teal/50 hover:text-white;
+  }
+  .input-range {
+    @apply w-full appearance-none bg-transparent cursor-pointer;
+  }
+  .input-range::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(39,211,192,.75), rgba(167,139,250,.55));
+  }
+  .input-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px;
+    border-radius: 999px; background: #eafffb; border: 3px solid var(--teal);
+    box-shadow: 0 0 12px rgba(39,211,192,.6);
+  }
+  .kbd {
+    @apply rounded border border-line bg-[#0b1826] px-1.5 py-0.5 font-mono text-[10px] text-slate-400;
+  }
+}
+
+.badge-proven {
+  background: radial-gradient(120% 140% at 20% 0%, rgba(52, 211, 153, 0.28), rgba(52, 211, 153, 0.10));
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #b9f6dd;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.25), inset 0 0 20px rgba(52, 211, 153, 0.08);
+  animation: pulseGood 2.4s ease-in-out infinite;
+}
+@keyframes pulseGood {
+  0%, 100% { box-shadow: 0 0 18px rgba(52, 211, 153, 0.20), inset 0 0 16px rgba(52, 211, 153, 0.06); }
+  50% { box-shadow: 0 0 36px rgba(52, 211, 153, 0.42), inset 0 0 22px rgba(52, 211, 153, 0.12); }
+}
+
+.step-active {
+  background: linear-gradient(90deg, rgba(39, 211, 192, 0.16), transparent 85%);
+  border-left: 3px solid var(--teal);
+}
+
+.three-label {
+  font-family: 'Noto Sans Sinhala', 'Noto Sans', sans-serif;
+  pointer-events: none;
+}
+
+.fade-mask-b {
+  mask-image: linear-gradient(to bottom, black 92%, transparent);
+}
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #234763 transparent; }
+
+table.data-table th {
+  @apply sticky top-0 z-10 bg-[#0b1826] px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400;
+}
+table.data-table td {
+  @apply border-t border-[#163046] px-2 py-1 font-mono text-[12px] text-slate-200;
+}
+table.data-table tr:hover td { background: rgba(39, 211, 192, 0.05); }
+
+.recharts-default-tooltip { border-radius: 10px !important; }
